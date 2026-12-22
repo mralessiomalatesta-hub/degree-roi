@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DegreeROI · Compare study paths</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap bar"><strong><svg width="36" height="34" viewBox="0 0 36 34" aria-hidden="true"><path fill="#82ebc0" d="M0 11 18 2 36 11 18 20ZM7 17 18 23 29 17V25Q18 34 7 25ZM33 14H35V25H33Z"/></svg>Degree<span>ROI</span></strong><button id="help">How it works</button></div></header>
+<main class="wrap">
+<div class="intro"><div><small>STUDENT FINANCE / PATH COMPARISON</small>
+<h1>Is a degree worth it?</h1>
+<p>Compare two degrees with starting work today. All figures are illustrative estimates in today’s AUD.</p></div>
+<button id="reset">↺　Reset examples</button></div>
+<div class="layout">
+<section class="panel inputs"><h2>Assumptions</h2>
+<div class="switch" id="paths" aria-label="Edit a path" role="group"></div>
+<div role="alert" id="warning"></div><form id="fields"></form>
+<p class="hint">Use annual take-home income. Loan settings are fictional and do not model HELP rules.</p>
+</section>
+<div class="results">
+<div class="toolbar"><label for="years">Compare over <b id="period"></b></label><input id="years" type="range" min="10" max="50" value="20"></div>
+<div id="cards" aria-live="polite"></div>
+<section class="panel graph">
+<div class="bar"><h2 id="heading">Net position</h2><select id="metric" aria-label="Chart measure"><option value="net">Net position</option><option value="cash">Cash balance</option><option value="debt">Loan balance</option><option value="income">Take-home pay</option></select></div>
+<p class="hint" id="definition"></p>
+<div id="plot"></div><div id="legend"></div>
+<label class="scrub">Explore year <b id="cursor"></b><input type="range" id="focusYear" min="1" value="10" max="20"></label>
+<div id="snapshot" aria-live="polite"></div>
+</section>
+<section class="panel stress"><h2>What if plans change?</h2><p id="target"></p>
+<div id="options" class="switch"></div><p id="effect" aria-live="polite"></p></section>
+</div></div>
+<section class="panel breakdown"><div class="bar"><h2>Behind the numbers</h2><button id="csv">Download CSV ↓</button></div><div id="summary"></div>
+<details><summary>View annual figures for all paths</summary><div id="annual"></div></details></section>
+<footer>Educational estimates only. This is not personalised financial advice. Examples are invented. Results exclude investment returns, unemployment and non-financial benefits. Changes stay in this tab and clear on reload.</footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle"><form method="dialog"><button style="float:right">Close</button></form><h2 id="guideTitle">How it works</h2>
+<p>Edit each path, then choose a shared time horizon. Use the chart slider or annual table to compare a specific year. The scenario buttons adjust one degree temporarily.</p>
+<p><b>Net position</b> is cumulative take-home pay less living costs, tuition and loan charges. Borrowing defers payment. We subtract remaining debt from cash so repayments never count twice.</p>
+<p><b>Catch-up</b> is the first full year after study when net position matches or exceeds working immediately and stays there through the selected horizon. It can change with the horizon.</p>
+<p>Fees are charged at the start of each study year. Real interest applies annually before repayments. After graduation, payments are capped at the outstanding balance. Pay grows annually from the second working year.</p>
+<p>Everything starts at zero. Negative cash means a funding gap with no extra financing cost modelled. Living costs stay constant within each path. Use inflation-adjusted rates. No tax calculation, policy thresholds, career breaks or probability forecasts are included. Consider wellbeing and career fit separately.</p></dialog>
+<script src="model.js"></script><script src="app.js"></script></html>
